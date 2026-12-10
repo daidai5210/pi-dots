@@ -19,18 +19,11 @@
 
 ## 三、分支说明
 
-| 分支 | 说明 |
-|---|---|
-| **`master`** | **默认主分支**，包含完整可运行代码与文档 |
-| `feature/slim-browser-use-only` | 精简浏览器操作链路（browser-use only）开发分支，与 `master` 保持同步 |
-
-`feature/slim-browser-use-only` 聚焦「对话 → Agent → 浏览器操作 → 实时画面」这条最小闭环，是一个轻量级、高效率的浏览器自动化操作模板。
+本仓库只维护 **`master`** 一个分支（默认主分支），包含完整可运行代码与文档。项目聚焦「对话 → Agent → 浏览器操作 → 实时画面」这条最小闭环，是一个轻量级、高效率的浏览器自动化操作模板。
 
 ```bash
 git clone https://github.com/daidai5210/pi-dots.git
 cd pi-dots
-# 默认即 master；如需开发分支：
-git checkout feature/slim-browser-use-only
 ```
 
 ## 四、演示效果
@@ -99,7 +92,6 @@ git checkout feature/slim-browser-use-only
 ```bash
 git clone https://github.com/daidai5210/pi-dots.git
 cd pi-dots
-git checkout feature/slim-browser-use-only   # 可选：开发分支
 ```
 
 ### 2. 安装项目依赖
@@ -201,7 +193,7 @@ Agent 将自动执行以下步骤：
 
 ## 十三、贡献指南
 
-欢迎提交 Issue 或 Pull Request 参与项目改进。请确保在 `feature/slim-browser-use-only` 分支上进行开发，并遵循以下约定：
+欢迎提交 Issue 或 Pull Request 参与项目改进。请基于 `master` 分支开发，并遵循以下约定：
 
 - 提交前运行 `npm run typecheck` 与 `npm run build` 确保通过；
 - 新增配置项同步更新 `.env.example` 与 README；
