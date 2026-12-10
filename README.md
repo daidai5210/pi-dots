@@ -19,11 +19,17 @@
 
 ## 三、分支说明
 
-本项目核心开发与运行代码位于 **`feature/slim-browser-use-only`** 分支。该分支专注于精简的浏览器操作链路（browser-use only）：移除冗余依赖与无关功能，只保留「对话 → Agent → 浏览器操作 → 实时画面」这条最小闭环，提供一个轻量级、高效率的浏览器自动化操作模板。
+| 分支 | 说明 |
+|---|---|
+| **`master`** | **默认主分支**，包含完整可运行代码与文档 |
+| `feature/slim-browser-use-only` | 精简浏览器操作链路（browser-use only）开发分支，与 `master` 保持同步 |
+
+`feature/slim-browser-use-only` 聚焦「对话 → Agent → 浏览器操作 → 实时画面」这条最小闭环，是一个轻量级、高效率的浏览器自动化操作模板。
 
 ```bash
-git clone https://github.com/hunter-xue/ksyun_sandbox_browser-use_template.git
-cd ksyun_sandbox_browser-use_template
+git clone https://github.com/daidai5210/pi-dots.git
+cd pi-dots
+# 默认即 master；如需开发分支：
 git checkout feature/slim-browser-use-only
 ```
 
@@ -85,9 +91,9 @@ git checkout feature/slim-browser-use-only
 ### 1. 克隆项目并切换分支
 
 ```bash
-git clone https://github.com/hunter-xue/ksyun_sandbox_browser-use_template.git
-cd ksyun_sandbox_browser-use_template
-git checkout feature/slim-browser-use-only
+git clone https://github.com/daidai5210/pi-dots.git
+cd pi-dots
+git checkout feature/slim-browser-use-only   # 可选：开发分支
 ```
 
 ### 2. 安装项目依赖
