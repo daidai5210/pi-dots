@@ -16,16 +16,16 @@ export default defineEventHandler(async (event) => {
 
   // 订阅事件 → SSE
   const unsub = ch.subscribe((e: StreamEvent) => {
-    void stream.push(JSON.stringify(e))
+    void stream.push(JSON.stringify(e)).catch(() => {})
     if (e.type === "agent_end") {
-      void stream.close()
+      void stream.close().catch(() => {})
     }
   })
 
   // 并发启动回合（事件流独立推送）
   void session.send(body.message.trim()).catch((err) => {
-    void stream.push(JSON.stringify({ type: "error", message: String(err) } satisfies StreamEvent))
-    void stream.close()
+    void stream.push(JSON.stringify({ type: "error", message: String(err) } satisfies StreamEvent)).catch(() => {})
+    void stream.close().catch(() => {})
   })
 
   stream.onClosed(() => {

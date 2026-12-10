@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const stream = createEventStream(event)
   const ch = getChannel(id)
   const unsub = ch.subscribe((e: StreamEvent) => {
-    void stream.push(JSON.stringify(e))
+    void stream.push(JSON.stringify(e)).catch(() => {})
   })
 
   stream.onClosed(() => unsub())
