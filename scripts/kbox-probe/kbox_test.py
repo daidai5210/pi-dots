@@ -11,10 +11,10 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-SB = "REDACTED-SANDBOX"
+SB = os.environ.get("KBOX_SANDBOX_ID", "")
 DOM = "cn-beijing-6.instance.kbox.ksyun.com"
 ACCESS_KEY = os.environ.get("KBOX_ACCESS_KEY", "")  # 容器内 CDP/MCP 代理的 key
-GATEWAY_TOKEN = "REDACTED"  # envdAccessToken
+GATEWAY_TOKEN = os.environ.get("KBOX_ENVD_TOKEN", "")  # envdAccessToken
 CDP_BASE = f"https://9222-{SB}.{DOM}"
 
 ctx = ssl.create_default_context()

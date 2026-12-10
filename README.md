@@ -33,7 +33,13 @@ cd pi-dots
 git checkout feature/slim-browser-use-only
 ```
 
-## 四、架构总览
+## 四、演示效果
+
+![演示截图：Agent 对话 + 沙箱实时浏览器 + 执行轨迹](docs/images/demo.png)
+
+> 左侧是 **Agent 对话与执行过程**——用户让助手打开金山云官网查看产品，助手说明可执行的网页导航、页面读取、点击填表等操作，并汇总了金山云产品分类；右侧是 **沙箱内实时浏览器画面**——当前打开金山云文档中心，可随时人工点按接管；下方是 **Agent 执行轨迹**——`browser_snapshot` / `browser_navigate` 等每一步操作及耗时清晰留痕。三者联动，完整展示「自然语言 → Agent → 浏览器操作 → 结果返回」的实战闭环。
+
+## 五、架构总览
 
 ```
 ┌────────────────────────  Nuxt 4 (Vue 3 + TS)  ────────────────────────┐
@@ -62,7 +68,7 @@ git checkout feature/slim-browser-use-only
 - **双 key 鉴权**——外层网关要 `?access_token=<envdAccessToken>`（每沙箱唯一），容器内代理要 `/<ACCESS_KEY>` 路径段，两者同时带；
 - **网关兼容层**——所用 LLM 网关的上游拒绝历史中的 `role:tool` / `tool_calls` 消息，自定义 Transport 在每轮调用前把工具历史重写为纯文本形态，模型当前回合仍用原生 function calling。
 
-## 五、主要功能
+## 六、主要功能
 
 - ✅ 远程云端沙箱的创建与管理（含超时巡检、空闲回收、到期重建）
 - ✅ 浏览器页面导航与 URL 控制（`browser_navigate`）
@@ -75,7 +81,7 @@ git checkout feature/slim-browser-use-only
 - ✅ 浏览器画面实时观看 + 人工直接接管（点按画面即可操作沙箱浏览器）
 - ✅ 多轮对话上下文（工具历史跨回合保留，网关兼容层自动重写）
 
-## 六、环境要求
+## 七、环境要求
 
 | 项目 | 要求 |
 |---|---|
@@ -86,7 +92,7 @@ git checkout feature/slim-browser-use-only
 | 沙箱 | 金山云 Agentkit 沙箱实例（模板来源见「资源链接」） |
 | LLM | 任意 OpenAI 兼容网关 / Anthropic（在设置中配置） |
 
-## 七、快速开始
+## 八、快速开始
 
 ### 1. 克隆项目并切换分支
 
@@ -131,7 +137,7 @@ npm run build      # 生产构建
 npm run typecheck  # 类型检查
 ```
 
-## 八、使用示例
+## 九、使用示例
 
 打开 `http://localhost:3000`，点击「＋ 新建沙箱」，然后在对话框输入任务，例如：
 
@@ -145,7 +151,7 @@ Agent 将自动执行以下步骤：
 
 右侧浏览器面板全程实时显示沙箱桌面；任何时候直接点按画面即可人工操作（Agent 与人共享同一个浏览器实例）。
 
-## 九、项目结构说明
+## 十、项目结构说明
 
 ```
 ├── app/                        # Nuxt 前端（Vue 3）
@@ -169,7 +175,7 @@ Agent 将自动执行以下步骤：
 └── README.md
 ```
 
-## 十、API 一览
+## 十一、API 一览
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -187,13 +193,13 @@ Agent 将自动执行以下步骤：
 
 **SSE 事件**：`assistant_delta` / `thinking_delta` / `tool_call` / `tool_result` / `human_input` / `agent_state` / `takeover` / `sandbox_status` / `agent_end` / `error`
 
-## 十一、已知限制
+## 十二、已知限制
 
 - CDP WebSocket 直连暂不可用（沙箱镜像 `cdp-auth.js` 的 Host 改写缺陷，HTTP 端点正常），Agent 全部经 MCP 操作浏览器，不影响功能闭环；
 - 沙箱 envd 未开放命令执行 API，Agent 只能通过浏览器工具操作；
 - 沙箱有硬超时（默认 1 小时），管理器会在到期前巡检并重建，画面地址随之更新。
 
-## 十二、贡献指南
+## 十三、贡献指南
 
 欢迎提交 Issue 或 Pull Request 参与项目改进。请确保在 `feature/slim-browser-use-only` 分支上进行开发，并遵循以下约定：
 
@@ -201,6 +207,6 @@ Agent 将自动执行以下步骤：
 - 新增配置项同步更新 `.env.example` 与 README；
 - 涉及鉴权 / URL 拼接的改动集中在 `server/services/sandbox/urls.ts`，避免多处散落。
 
-## 十三、许可证
+## 十四、许可证
 
 本项目采用 [MIT 许可证](LICENSE)。

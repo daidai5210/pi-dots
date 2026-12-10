@@ -5,12 +5,12 @@ import ssl
 import urllib.request
 import urllib.error
 
-SB = "REDACTED-SANDBOX"
+SB = os.environ.get("KBOX_SANDBOX_ID", "")
 DOM = "cn-beijing-6.instance.kbox.ksyun.com"
 ACCESS_KEY = os.environ.get("KBOX_ACCESS_KEY", "")
-GATEWAY_TOKEN = "f53f4d198ea45... "  # placeholder replaced below
+GATEWAY_TOKEN = os.environ.get("KBOX_ENVD_TOKEN", "")  # envdAccessToken
 URL = f"https://8931-{SB}.{DOM}/{ACCESS_KEY}/mcp?access_token={{TOKEN}}"
-TOKEN = "REDACTED"
+TOKEN = os.environ.get("KBOX_ENVD_TOKEN", "")
 URL = URL.replace("{TOKEN}", TOKEN)
 
 ctx = ssl.create_default_context()

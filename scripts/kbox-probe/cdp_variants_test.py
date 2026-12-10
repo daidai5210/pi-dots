@@ -3,10 +3,10 @@ import os
 import sys
 from playwright.sync_api import sync_playwright
 
-SB = "REDACTED-SANDBOX"
+SB = os.environ.get("KBOX_SANDBOX_ID", "")
 DOM = "cn-beijing-6.instance.kbox.ksyun.com"
 AK = os.environ.get("KBOX_ACCESS_KEY", "")
-TOKEN = "REDACTED"
+TOKEN = os.environ.get("KBOX_ENVD_TOKEN", "")
 
 CASES = {
     "doc_原样(无token)": f"https://9222-{SB}.{DOM}/{AK}",
