@@ -17,6 +17,9 @@ export interface McpCallResult {
 /** 规范化 inputSchema：确保 type=object / properties 存在（OpenAI function 与 AJV 都要求） */
 function normalizeSchema(s: Record<string, unknown> | undefined): Record<string, unknown> {
   const out: Record<string, unknown> = { ...(s ?? {}) }
+  // 新版 Playwright MCP 会带 draft 2020-12 的 $schema 声明，pi-ai 内部 AJV
+  // （draft-07 实例）无法解析该 $ref → 工具校验抛错、agent 静默中止。剥掉即可。
+  delete out.$schema
   if (!out.type) out.type = "object"
   if (!out.properties) out.properties = {}
   return out
